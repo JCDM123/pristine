@@ -367,6 +367,7 @@ sup.cite:hover { text-decoration:underline; }
   <div class="lock-form">
     <input type="password" id="pw-input" placeholder="Password" autocomplete="current-password">
     <button class="lock-btn" onclick="checkPassword()">Enter Studio</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;"><input type="checkbox" id="pw-remember"> Keep this device signed in</label>
     <span class="lock-error" id="pw-error"></span>
   </div>
 </div>
@@ -374,7 +375,7 @@ sup.cite:hover { text-decoration:underline; }
 <div id="studio">
 <nav class="nav">
   <img src="/images/site/logo.svg" alt="Pristine Wellness" class="logo-img" onclick="window.location='index.html'">
-  <span class="nav-title">CMS Studio v3.62</span>
+  <span class="nav-title">CMS Studio v3.63</span>
   <span id="pw-ai-spend" onclick="pwSpendDetails()" title="Estimated AI cost this month on this device. Tap for details." style="font-size:11px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;white-space:nowrap;margin-left:auto;margin-right:1rem;"></span>
   <div class="nav-actions">
     <span class="nav-link" onclick="window.open('the-source.html')">The Source</span>
@@ -1625,6 +1626,7 @@ function checkPassword() {
     document.getElementById('studio').style.display = 'block';
     sessionStorage.setItem('studio_auth', '1');
     try { localStorage.setItem('pw_owner', '1'); } catch (e) {}
+    try { if (document.getElementById('pw-remember').checked) localStorage.setItem('studio_remember', '1'); } catch (e) {}
   } else {
     document.getElementById('pw-error').textContent = 'Incorrect password.';
     document.getElementById('pw-input').value = '';
@@ -1634,13 +1636,17 @@ function checkPassword() {
 
 function signOut() {
   sessionStorage.removeItem('studio_auth');
+  try { localStorage.removeItem('studio_remember'); } catch (e) {}
   document.getElementById('studio').style.display = 'none';
   document.getElementById('lock-screen').style.display = 'flex';
   document.getElementById('pw-input').value = '';
   document.getElementById('pw-error').textContent = '';
 }
 
-if (sessionStorage.getItem('studio_auth') === '1') {
+var pwRemembered = false;
+try { pwRemembered = localStorage.getItem('studio_remember') === '1'; } catch (e) {}
+if (sessionStorage.getItem('studio_auth') === '1' || pwRemembered) {
+  sessionStorage.setItem('studio_auth', '1');
   document.getElementById('lock-screen').style.display = 'none';
   document.getElementById('studio').style.display = 'block';
   try { localStorage.setItem('pw_owner', '1'); } catch (e) {}
