@@ -375,7 +375,7 @@ sup.cite:hover { text-decoration:underline; }
 <div id="studio">
 <nav class="nav">
   <img src="/images/site/logo.svg" alt="Pristine Wellness" class="logo-img" onclick="window.location='index.html'">
-  <span class="nav-title">CMS Studio v3.66</span>
+  <span class="nav-title">CMS Studio v3.67</span>
   <span id="pw-ai-spend" onclick="pwSpendDetails()" title="Estimated AI cost this month on this device. Tap for details." style="font-size:11px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;white-space:nowrap;margin-left:auto;margin-right:1rem;"></span>
   <div class="nav-actions">
     <span class="nav-link" onclick="window.open('the-source.html')">The Source</span>
@@ -7461,7 +7461,7 @@ var PW_TILE = { kind: 'article', title: '', hero: '', q1: '', q2: '', slug: '', 
 var PW_TILE_INK = { cream: '#F5F0E8', sand: '#E9DFCF', sage: '#8F9574', moss: '#4a5e38', forest: '#2b3326', ink: '#1f1f1c' };
 // tile 0 carries the story's name, tiles 1 and 2 carry a line from it
 var PW_TILE_POOLS = [['photo', 'split', 'frame', 'crop', 'photoline'], ['notebook', 'photoline', 'card'], ['card', 'crop', 'notebook', 'photoline']];
-var PW_TILE_NAMES = { photo: 'Photo, few words', split: 'Photo and panel', frame: 'Framed photo', crop: 'Close crop', collage: 'Photo grid', photoline: 'Words on the photo', notebook: 'Notebook page', card: 'Plain card' };
+var PW_TILE_NAMES = { bigword: 'Big word', photo: 'Photo, few words', split: 'Photo and panel', frame: 'Framed photo', crop: 'Close crop', collage: 'Photo grid', photoline: 'Words on the photo', notebook: 'Notebook page', card: 'Plain card' };
 function pwTileSentences(lines) {
   var out = [];
   (lines || []).forEach(function (t) {
@@ -7480,6 +7480,8 @@ function pwTilesSet(kind, title, hero, lines, images) {
     images: [hero].concat(images || []).filter(function (s, k, a) { return s && a.indexOf(s) === k; }).slice(0, 6) };
   var a = document.getElementById('pw-tile-q1'), b = document.getElementById('pw-tile-q2');
   if (a) a.value = PW_TILE.q1; if (b) b.value = PW_TILE.q2;
+  var bw = document.getElementById('pw-tile-big'), pf = document.getElementById('pw-tile-photo');
+  if (bw) bw.value = ''; if (pf) pf.value = ''; PW_TILE.own = '';
   var box = document.getElementById('social-tiles'); if (box) box.style.display = 'block';
   pwDrawTiles();
 }
@@ -7489,7 +7491,7 @@ function pwTileImg(src) {
     var im = new Image();
     if (/^https?:/.test(src)) im.crossOrigin = 'anonymous';
     im.onload = function () { res(im); }; im.onerror = function () { res(null); };
-    im.src = /^(https?:|data:)/.test(src) ? src : ('/' + src.replace(/^\/+/, ''));
+    im.src = /^(https?:|data:|blob:)/.test(src) ? src : ('/' + src.replace(/^\/+/, ''));
   });
 }
 function pwTileWrap(ctx, text, maxW, maxLines) {
@@ -7542,7 +7544,18 @@ function pwDrawTile(c, o) {
   };
   ctx.save(); ctx.clearRect(0, 0, W, H); ctx.textBaseline = 'alphabetic'; ctx.filter = 'none'; ctx.globalAlpha = 1;
 
-  if (o.style === 'photo') {
+  if (o.style === 'bigword') {
+    // one bold word over the full photo, small story name underneath
+    photo(0, 0, W, H, 1.02, 0.5, 0.45); veil(false, 0.6); soft();
+    var bw = o.big || words, bsz = 300;
+    ctx.font = 'italic 500 ' + bsz + 'px ' + SER;
+    while (bsz > 90 && ctx.measureText(bw).width > W - 160) { bsz -= 10; ctx.font = 'italic 500 ' + bsz + 'px ' + SER; }
+    var bl = pwTileWrap(ctx, bw, W - 160, 2); if (bl.length > 1) { bsz = Math.min(bsz, 170); ctx.font = 'italic 500 ' + bsz + 'px ' + SER; bl = pwTileWrap(ctx, bw, W - 160, 2); }
+    ctx.fillStyle = '#fff';
+    y = H - 190 - (bl.length - 1) * (bsz * 0.95);
+    text(bl, 80, y, bsz * 0.95);
+    ctx.globalAlpha = 0.85; ctx.font = '300 30px ' + SANS; ctx.fillText(o.title, 84, y + 70);
+  } else if (o.style === 'photo') {
     // the photo does the talking: the name small in a corner, nothing else
     var low = R() < 0.65;
     photo(0, 0, W, H, 1, 0.5, 0.45); veil(!low, 0.55); soft();
@@ -7745,12 +7758,14 @@ async function pwDrawTiles() {
     try { await Promise.all(["italic 500 84px 'Cormorant Garamond'", "italic 400 76px 'Cormorant Garamond'", "500 70px 'Cormorant Garamond'", "300 26px Jost"].map(function (f) { return document.fonts.load(f); })); } catch (e) {}
     var q1 = (document.getElementById('pw-tile-q1') || {}).value || PW_TILE.q1;
     var q2 = (document.getElementById('pw-tile-q2') || {}).value || PW_TILE.q2;
-    var res = await Promise.all([pwTileImg(PW_TILE.hero), pwTileImg('images/sig-mr.svg'), pwTileImg('images/site/paper-texture.jpg')]);
+    var big = ((document.getElementById('pw-tile-big') || {}).value || '').trim();
+    var res = await Promise.all([pwTileImg(PW_TILE.own || PW_TILE.hero), pwTileImg('images/sig-mr.svg'), pwTileImg('images/site/paper-texture.jpg')]);
     var photos = (await Promise.all((PW_TILE.images || []).map(pwTileImg))).filter(Boolean);
     var styles = pwTileStyles(PW_TILE.slug, PW_TILE.shift, photos.length), texts = [PW_TILE.title, q1, q2];
+    if (big) { styles[0] = 'bigword'; texts[0] = big; }
     for (var i = 0; i < 3; i++) {
       var c = document.getElementById('pw-tile-' + i); if (!c) return;
-      pwDrawTile(c, { style: styles[i], kind: PW_TILE.kind, title: PW_TILE.title, text: texts[i], quote: i > 0, hero: res[0], sig: res[1], paper: res[2], images: photos,
+      pwDrawTile(c, { style: styles[i], kind: PW_TILE.kind, title: PW_TILE.title, text: texts[i], quote: i > 0, big: i === 0 ? big : '', hero: res[0], sig: res[1], paper: res[2], images: photos,
         seed: pwTileHash(PW_TILE.slug + ':' + i) + (PW_TILE.shift[i] || 0) * 7919 });
       c.dataset.style = styles[i];
       var lb = document.getElementById('pw-tile-name-' + i); if (lb) lb.textContent = PW_TILE_NAMES[styles[i]];
@@ -7760,6 +7775,7 @@ async function pwDrawTiles() {
     if (pwTileAgain) { pwTileAgain = false; pwDrawTiles(); }
   }
 }
+function pwTileOwnPhoto(inp) { var f = inp.files && inp.files[0]; if (!f || !/^image\//.test(f.type)) return; if (PW_TILE.own) { try { URL.revokeObjectURL(PW_TILE.own); } catch (e) {} } PW_TILE.own = URL.createObjectURL(f); pwDrawTiles(); }
 function pwTileShuffle(i) { PW_TILE.shift[i] = (PW_TILE.shift[i] || 0) + 1; pwDrawTiles(); }
 function pwTileDownload(i) {
   var c = document.getElementById('pw-tile-' + i); if (!c) return;
@@ -8926,6 +8942,10 @@ async function aiFixAllRecipe() {
     <div id="social-tiles" style="display:none;padding:1.6rem 1.8rem;border-bottom:0.5px solid var(--border);">
       <div style="font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#333;margin-bottom:4px;">Post tiles</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:1rem;">1080 x 1350, ready for Instagram, X and Pinterest. Every story gets its own mix of layouts so the feed never looks like a template. Not feeling one? Press Shuffle. Edit a line and the tile redraws.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin-bottom:1rem;">
+        <label style="font-size:12px;color:#333;">Big word (1 to 3 words, makes the first tile a bold poster)<br><input id="pw-tile-big" type="text" maxlength="30" placeholder="e.g. Mousse." oninput="pwDrawTiles()" style="margin-top:4px;padding:6px 8px;border:0.5px solid var(--border);border-radius:4px;font-size:13px;width:240px;"></label>
+        <label style="font-size:12px;color:#333;">Use my own photo<br><input id="pw-tile-photo" type="file" accept="image/*" onchange="pwTileOwnPhoto(this)" style="margin-top:4px;font-size:12px;"></label>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
         <div><canvas id="pw-tile-0" width="1080" height="1350" style="width:100%;height:auto;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,0.12);display:block;"></canvas>
           <div style="font-size:11px;color:var(--muted);margin:10px 0 6px;">Story tile &middot; <span id="pw-tile-name-0"></span></div>
