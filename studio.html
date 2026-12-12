@@ -375,7 +375,7 @@ sup.cite:hover { text-decoration:underline; }
 <div id="studio">
 <nav class="nav">
   <img src="/images/site/logo.svg" alt="Pristine Wellness" class="logo-img" onclick="window.location='index.html'">
-  <span class="nav-title">CMS Studio v3.63</span>
+  <span class="nav-title">CMS Studio v3.64</span>
   <span id="pw-ai-spend" onclick="pwSpendDetails()" title="Estimated AI cost this month on this device. Tap for details." style="font-size:11px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;white-space:nowrap;margin-left:auto;margin-right:1rem;"></span>
   <div class="nav-actions">
     <span class="nav-link" onclick="window.open('the-source.html')">The Source</span>
@@ -9497,14 +9497,33 @@ function sePasteFile(cb) {
   box.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(20,20,20,0.55);display:flex;align-items:center;justify-content:center;';
   box.innerHTML = '<div style="background:#fff;border-radius:10px;padding:2rem 2.2rem;max-width:420px;width:90%;text-align:center;font-family:Jost,sans-serif;">' +
     '<div style="border:1.5px dashed #8F9574;border-radius:8px;padding:2.2rem 1rem;color:#555;font-size:15px;line-height:1.6;">Paste the photo now<br><span style="font-size:13px;color:#888;">Ctrl+V, or Cmd+V on a Mac. You can also drop an image file here.</span></div>' +
+    '<div style="margin-top:1rem;text-align:left;font-size:12px;color:#666;">Or add it from an image link<div style="display:flex;gap:6px;margin-top:6px;"><input id="se-paste-url" type="url" placeholder="https://..." style="flex:1;min-width:0;padding:6px 8px;border:0.5px solid #ccc;border-radius:4px;font-size:12px;"><button id="se-paste-url-go" style="background:#5f6b4e;color:#fff;border:none;border-radius:4px;padding:6px 12px;font-size:12px;cursor:pointer;">Add from link</button></div></div>' +
     '<button id="se-paste-cancel" style="margin-top:1rem;background:none;border:0.5px solid #ccc;border-radius:4px;padding:6px 14px;font-size:12px;cursor:pointer;">Cancel</button></div>';
   function close() { document.removeEventListener('paste', onPaste, true); if (box.parentNode) box.parentNode.removeChild(box); }
   function take(file) { if (!file || !/^image\//.test(file.type)) return false; close(); cb(file); return true; }
+  async function fromUrl(u) {
+    u = String(u || '').trim();
+    if (!/^https:\/\//i.test(u)) { seSetStatus('That does not look like an image link (it should start with https://).', true); return; }
+    seSetStatus('Fetching the photo from the link...');
+    try {
+      var r = await fetch(u, { mode: 'cors', credentials: 'omit' });
+      if (!r.ok) throw new Error('the link answered ' + r.status);
+      var b = await r.blob();
+      if (!/^image\//.test(b.type)) throw new Error('the link is not an image');
+      var ext = (b.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+      if (!take(new File([b], 'from-link.' + ext, { type: b.type }))) throw new Error('the link is not an image');
+    } catch (err) {
+      seSetStatus('Could not fetch that photo: ' + (err && err.message ? err.message : 'the site blocked it') + '. Download it and use Upload instead.', true);
+    }
+  }
   function onPaste(e) {
     var items = (e.clipboardData && e.clipboardData.items) || [];
     for (var i = 0; i < items.length; i++) {
       if (items[i].kind === 'file' && /^image\//.test(items[i].type)) { e.preventDefault(); take(items[i].getAsFile()); return; }
     }
+    var txt = e.clipboardData && e.clipboardData.getData && e.clipboardData.getData('text/plain');
+    if (txt && /^https:\/\//i.test(txt.trim()) && e.target && e.target.id !== 'se-paste-url') { e.preventDefault(); fromUrl(txt); return; }
+    if (e.target && e.target.id === 'se-paste-url') return;
     seSetStatus('No picture was on the clipboard. In Krea, right-click the photo, choose Copy image, then paste again.', true);
   }
   box.addEventListener('dragover', function(e) { e.preventDefault(); });
@@ -9512,6 +9531,8 @@ function sePasteFile(cb) {
   document.addEventListener('paste', onPaste, true);
   document.body.appendChild(box);
   box.querySelector('#se-paste-cancel').onclick = close;
+  box.querySelector('#se-paste-url-go').onclick = function(ev) { ev.preventDefault(); fromUrl(box.querySelector('#se-paste-url').value); };
+  box.querySelector('#se-paste-url').addEventListener('keydown', function(ev) { if (ev.key === 'Enter') { ev.preventDefault(); fromUrl(this.value); } });
   box.focus();
 }
 function sePickFile(cb) {
