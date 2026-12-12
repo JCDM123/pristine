@@ -375,7 +375,7 @@ sup.cite:hover { text-decoration:underline; }
 <div id="studio">
 <nav class="nav">
   <img src="/images/site/logo.svg" alt="Pristine Wellness" class="logo-img" onclick="window.location='index.html'">
-  <span class="nav-title">CMS Studio v3.67</span>
+  <span class="nav-title">CMS Studio v3.68</span>
   <span id="pw-ai-spend" onclick="pwSpendDetails()" title="Estimated AI cost this month on this device. Tap for details." style="font-size:11px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;white-space:nowrap;margin-left:auto;margin-right:1rem;"></span>
   <div class="nav-actions">
     <span class="nav-link" onclick="window.open('the-source.html')">The Source</span>
@@ -7460,8 +7460,8 @@ async function openSocialFromManage(kind, item, tilesOnly) {
 var PW_TILE = { kind: 'article', title: '', hero: '', q1: '', q2: '', slug: '', shift: [0, 0, 0], images: [] };
 var PW_TILE_INK = { cream: '#F5F0E8', sand: '#E9DFCF', sage: '#8F9574', moss: '#4a5e38', forest: '#2b3326', ink: '#1f1f1c' };
 // tile 0 carries the story's name, tiles 1 and 2 carry a line from it
-var PW_TILE_POOLS = [['photo', 'split', 'frame', 'crop', 'photoline'], ['notebook', 'photoline', 'card'], ['card', 'crop', 'notebook', 'photoline']];
-var PW_TILE_NAMES = { bigword: 'Big word', photo: 'Photo, few words', split: 'Photo and panel', frame: 'Framed photo', crop: 'Close crop', collage: 'Photo grid', photoline: 'Words on the photo', notebook: 'Notebook page', card: 'Plain card' };
+var PW_TILE_POOLS = [['photo', 'split', 'frame', 'crop', 'photoline'], ['sage', 'notebook', 'photoline', 'card'], ['card', 'sage', 'crop', 'notebook', 'photoline']];
+var PW_TILE_NAMES = { sage: 'Sage block', bigword: 'Big word', photo: 'Photo, few words', split: 'Photo and panel', frame: 'Framed photo', crop: 'Close crop', collage: 'Photo grid', photoline: 'Words on the photo', notebook: 'Notebook page', card: 'Plain card' };
 function pwTileSentences(lines) {
   var out = [];
   (lines || []).forEach(function (t) {
@@ -7631,6 +7631,17 @@ function pwDrawTile(c, o) {
     else if (n === 4) { var rh4 = (gh - g * 3) / 2; for (i = 0; i < 4; i++) cells.push([g + (i % 2) * (cw2 + g), g + Math.floor(i / 2) * (rh4 + g), cw2, rh4]); }
     else { var top3 = (gh - g * 3) * 0.58; cells.push([g, g, W - g * 2, top3]); cells.push([g, g * 2 + top3, cw2, gh - g * 3 - top3]); cells.push([g * 2 + cw2, g * 2 + top3, cw2, gh - g * 3 - top3]); }
     for (i = 0; i < cells.length; i++) { var im = ims[i % ims.length]; if (im) pwTileCover(ctx, im, cells[i][0], cells[i][1], cells[i][2], cells[i][3], 1, 0.5, 0.45); }
+  } else if (o.style === 'sage') {
+    // full Pristine green, cream words, a fine gold rule
+    var sbg = R() < 0.7 ? K.sage : K.moss;
+    ctx.fillStyle = sbg; ctx.fillRect(0, 0, W, H);
+    size = pick([88, 98, 108]); ctx.font = 'italic 500 ' + size + 'px ' + SER; ctx.fillStyle = K.cream;
+    lines = pwTileWrap(ctx, words, pick([820, 880]), 6);
+    var sh = lines.length * (size + 10), mid = R() < 0.5;
+    y = mid ? Math.max(220, (H - sh) / 2 - 20) : H - 260 - sh;
+    text(lines, 90, y + size, size + 10);
+    ctx.fillStyle = '#C9A96E'; ctx.fillRect(92, y + sh + 50, 90, 3);
+    ctx.globalAlpha = 0.85; ctx.fillStyle = K.cream; ctx.font = '300 24px ' + SANS; ctx.fillText(o.title, 92, y + sh + 100);
   } else if (o.style === 'notebook') {
     if (o.paper) pwTileCover(ctx, o.paper, 0, 0, W, H, 1, 0.5, 0.5); else { ctx.fillStyle = K.cream; ctx.fillRect(0, 0, W, H); }
     ctx.fillStyle = 'rgba(245,240,232,0.35)'; ctx.fillRect(0, 0, W, H);
