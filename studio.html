@@ -375,7 +375,7 @@ sup.cite:hover { text-decoration:underline; }
 <div id="studio">
 <nav class="nav">
   <img src="/images/site/logo.svg" alt="Pristine Wellness" class="logo-img" onclick="window.location='index.html'">
-  <span class="nav-title">CMS Studio v3.69</span>
+  <span class="nav-title">CMS Studio v3.70</span>
   <span id="pw-ai-spend" onclick="pwSpendDetails()" title="Estimated AI cost this month on this device. Tap for details." style="font-size:11px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;white-space:nowrap;margin-left:auto;margin-right:1rem;"></span>
   <div class="nav-actions">
     <span class="nav-link" onclick="window.open('the-source.html')">The Source</span>
@@ -7776,13 +7776,14 @@ async function pwDrawTiles() {
     var q1 = (document.getElementById('pw-tile-q1') || {}).value || PW_TILE.q1;
     var q2 = (document.getElementById('pw-tile-q2') || {}).value || PW_TILE.q2;
     var big = ((document.getElementById('pw-tile-big') || {}).value || '').trim();
+    var lgEl = document.getElementById('pw-tile-logo'), showLogo = lgEl ? lgEl.checked : true;
     var res = await Promise.all([pwTileImg(PW_TILE.own || PW_TILE.hero), pwTileImg('images/sig-mr.svg'), pwTileImg('images/site/paper-texture.jpg'), pwTileImg('images/site/logo.svg')]);
     var photos = (await Promise.all((PW_TILE.images || []).map(pwTileImg))).filter(Boolean);
     var styles = pwTileStyles(PW_TILE.slug, PW_TILE.shift, photos.length), texts = [PW_TILE.title, q1, q2];
     if (big) { styles[0] = 'bigword'; texts[0] = big; }
     for (var i = 0; i < 3; i++) {
       var c = document.getElementById('pw-tile-' + i); if (!c) return;
-      pwDrawTile(c, { style: styles[i], kind: PW_TILE.kind, title: PW_TILE.title, text: texts[i], quote: i > 0, big: i === 0 ? big : '', hero: res[0], sig: res[1], paper: res[2], logo: res[3], images: photos,
+      pwDrawTile(c, { style: styles[i], kind: PW_TILE.kind, title: PW_TILE.title, text: texts[i], quote: i > 0, big: i === 0 ? big : '', hero: res[0], sig: res[1], paper: res[2], logo: (i === 0 && showLogo) ? res[3] : null, images: photos,
         seed: pwTileHash(PW_TILE.slug + ':' + i) + (PW_TILE.shift[i] || 0) * 7919 });
       c.dataset.style = styles[i];
       var lb = document.getElementById('pw-tile-name-' + i); if (lb) lb.textContent = PW_TILE_NAMES[styles[i]];
@@ -8961,6 +8962,7 @@ async function aiFixAllRecipe() {
       <div style="font-size:12px;color:var(--muted);margin-bottom:1rem;">1080 x 1350, ready for Instagram, X and Pinterest. Every story gets its own mix of layouts so the feed never looks like a template. Not feeling one? Press Shuffle. Edit a line and the tile redraws.</div>
       <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin-bottom:1rem;">
         <label style="font-size:12px;color:#333;">Big word (1 to 3 words, makes the first tile a bold poster)<br><input id="pw-tile-big" type="text" maxlength="30" placeholder="e.g. Mousse." oninput="pwDrawTiles()" style="margin-top:4px;padding:6px 8px;border:0.5px solid var(--border);border-radius:4px;font-size:13px;width:240px;"></label>
+        <label style="font-size:12px;color:#333;display:flex;align-items:center;gap:6px;"><input id="pw-tile-logo" type="checkbox" checked onchange="pwDrawTiles()"> Show logo on the story tile</label>
         <label style="font-size:12px;color:#333;">Use my own photo<br><input id="pw-tile-photo" type="file" accept="image/*" onchange="pwTileOwnPhoto(this)" style="margin-top:4px;font-size:12px;"></label>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
