@@ -375,7 +375,7 @@ sup.cite:hover { text-decoration:underline; }
 <div id="studio">
 <nav class="nav">
   <img src="/images/site/logo.svg" alt="Pristine Wellness" class="logo-img" onclick="window.location='index.html'">
-  <span class="nav-title">CMS Studio v3.65</span>
+  <span class="nav-title">CMS Studio v3.66</span>
   <span id="pw-ai-spend" onclick="pwSpendDetails()" title="Estimated AI cost this month on this device. Tap for details." style="font-size:11px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;white-space:nowrap;margin-left:auto;margin-right:1rem;"></span>
   <div class="nav-actions">
     <span class="nav-link" onclick="window.open('the-source.html')">The Source</span>
@@ -4901,7 +4901,7 @@ function renderSourceList() {
       '<button class="manage-pin-btn' + (a.pinned ? ' pinned' : '') + '" onclick="toggleSourcePin(' + i + ')" title="Toggle Essential Reading">' +
         (a.pinned ? '&#128204; Essential' : '&#128204; Pin') +
       '</button>' +
-      '<button class="manage-del-btn" onclick="deleteSourceArticle(' + i + ')" title="Delete article">&#215;</button>' + '<button onclick="openStoryPhotos(\'article\', manageSourceData[' + i + '].url)" style="background:var(--sage);color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">PHOTOS</button>' + '<button onclick="openKreaPrompts(\'article\', manageSourceData[' + i + '].url)" style="background:#3b5bdb;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">KREA</button>' + '<button onclick="openStoryText(\'article\', manageSourceData[' + i + '].url)" style="background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">EDIT TEXT</button>' + '<button onclick="openSocialFromManage(\'article\', manageSourceData[' + i + '])" style="background:#7B6FAB;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">&#9889; Social</button>' +
+      '<button class="manage-del-btn" onclick="deleteSourceArticle(' + i + ')" title="Delete article">&#215;</button>' + '<button onclick="openStoryPhotos(\'article\', manageSourceData[' + i + '].url)" style="background:var(--sage);color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">PHOTOS</button>' + '<button onclick="openKreaPrompts(\'article\', manageSourceData[' + i + '].url)" style="background:#3b5bdb;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">KREA</button>' + '<button onclick="openStoryText(\'article\', manageSourceData[' + i + '].url)" style="background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">EDIT TEXT</button>' + '<button onclick="openSocialFromManage(\'article\', manageSourceData[' + i + '], true)" style="background:#8F9574;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;" title="Bold post tiles from the story, no AI">TILES</button>' + '<button onclick="openSocialFromManage(\'article\', manageSourceData[' + i + '])" style="background:#7B6FAB;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">&#9889; Social</button>' +
     '</div>';
   });
   html += '<button class="manage-save-btn" id="src-save-btn" onclick="saveSourceChanges()">Save Changes to The Source</button>';
@@ -4923,7 +4923,7 @@ function renderKitchenList() {
       '<button class="manage-pin-btn' + (r.pinned ? ' pinned' : '') + '" onclick="toggleKitchenPin(' + i + ')" title="Toggle Essential Recipes">' +
         (r.pinned ? '&#128204; Essential' : '&#128204; Pin') +
       '</button>' +
-      '<button class="manage-del-btn" onclick="deleteKitchenRecipe(' + i + ')" title="Delete recipe">&#215;</button>' + '<button onclick="openStoryPhotos(\'recipe\', manageKitchenData[' + i + '].url)" style="background:var(--sage);color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">PHOTOS</button>' + '<button onclick="openKreaPrompts(\'recipe\', manageKitchenData[' + i + '].url)" style="background:#3b5bdb;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">KREA</button>' + '<button onclick="openStoryText(\'recipe\', manageKitchenData[' + i + '].url)" style="background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">EDIT TEXT</button>' + '<button onclick="openSocialFromManage(\'recipe\', manageKitchenData[' + i + '])" style="background:#7B6FAB;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">&#9889; Social</button>' +
+      '<button class="manage-del-btn" onclick="deleteKitchenRecipe(' + i + ')" title="Delete recipe">&#215;</button>' + '<button onclick="openStoryPhotos(\'recipe\', manageKitchenData[' + i + '].url)" style="background:var(--sage);color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">PHOTOS</button>' + '<button onclick="openKreaPrompts(\'recipe\', manageKitchenData[' + i + '].url)" style="background:#3b5bdb;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">KREA</button>' + '<button onclick="openStoryText(\'recipe\', manageKitchenData[' + i + '].url)" style="background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">EDIT TEXT</button>' + '<button onclick="openSocialFromManage(\'recipe\', manageKitchenData[' + i + '], true)" style="background:#8F9574;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;" title="Bold post tiles from the story, no AI">TILES</button>' + '<button onclick="openSocialFromManage(\'recipe\', manageKitchenData[' + i + '])" style="background:#7B6FAB;color:#fff;border:none;cursor:pointer;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-left:6px;font-family:Jost,sans-serif;">&#9889; Social</button>' +
     '</div>';
   });
   html += '<button class="manage-save-btn" id="kit-save-btn" onclick="saveKitchenChanges()">Save Changes to Ancestral Kitchen</button>';
@@ -7380,7 +7380,7 @@ function saveSocialAsPDF() {
 }
 
 
-async function openSocialFromManage(kind, item) {
+async function openSocialFromManage(kind, item, tilesOnly) {
   if (!item || !item.title) { alert('Could not load content for this item.'); return; }
   var page = null;
   if (item.url) {
@@ -7444,6 +7444,11 @@ async function openSocialFromManage(kind, item) {
   var photos = page ? Array.prototype.map.call(page.querySelectorAll(kind === 'recipe' ? '.method-section figure img' : '.article-text img, .article-body figure img'), function (e) { return e.getAttribute('src') || ''; })
     .filter(function (s) { return /\.(jpe?g|png|webp)(\?|$)/i.test(s) && !/logo|sig-|avatar|icon/i.test(s); }) : [];
   pwTilesSet(kind, item.title, hero, lines, photos);
+  if (tilesOnly) {
+    if (loadingEl) loadingEl.style.display = 'none';
+    if (subtitle) subtitle.textContent = item.title + ' (post tiles only, no AI)';
+    return;
+  }
   generateSocialContent(kind, data);
 }
 
