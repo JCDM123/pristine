@@ -375,7 +375,7 @@ sup.cite:hover { text-decoration:underline; }
 <div id="studio">
 <nav class="nav">
   <img src="/images/site/logo.svg" alt="Pristine Wellness" class="logo-img" onclick="window.location='index.html'">
-  <span class="nav-title">CMS Studio v3.68</span>
+  <span class="nav-title">CMS Studio v3.69</span>
   <span id="pw-ai-spend" onclick="pwSpendDetails()" title="Estimated AI cost this month on this device. Tap for details." style="font-size:11px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;white-space:nowrap;margin-left:auto;margin-right:1rem;"></span>
   <div class="nav-actions">
     <span class="nav-link" onclick="window.open('the-source.html')">The Source</span>
@@ -7537,7 +7537,7 @@ function pwDrawTile(c, o) {
   var soft = function () { ctx.shadowColor = 'rgba(0,0,0,0.38)'; ctx.shadowBlur = 26; };
   var text = function (lns, x, y0, lh, align) { ctx.textAlign = align || 'left'; for (var k = 0; k < lns.length; k++) ctx.fillText(lns[k], x, y0 + k * lh); };
   var sig = function (x, y0, h, light, tilt) {
-    if (!o.sig) return;
+    if (!o.sig || o.logo) return;
     var w = h * 266.3 / 67.7;
     ctx.save(); ctx.translate(x, y0); ctx.rotate(tilt || 0); if (light) ctx.filter = 'invert(1)';
     ctx.globalAlpha = 0.85; ctx.drawImage(o.sig, 0, 0, w, h); ctx.restore();
@@ -7554,21 +7554,21 @@ function pwDrawTile(c, o) {
     ctx.fillStyle = '#fff';
     y = H - 190 - (bl.length - 1) * (bsz * 0.95);
     text(bl, 80, y, bsz * 0.95);
-    ctx.globalAlpha = 0.85; ctx.font = '300 30px ' + SANS; ctx.fillText(o.title, 84, y + 70);
+    ctx.globalAlpha = 0.85; ctx.font = '400 42px ' + SANS; ctx.fillText(o.title, 84, y + 70);
   } else if (o.style === 'photo') {
     // the photo does the talking: the name small in a corner, nothing else
     var low = R() < 0.65;
     photo(0, 0, W, H, 1, 0.5, 0.45); veil(!low, 0.55); soft();
-    size = pick([60, 66, 72]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = '#fff';
+    size = pick([76, 82, 88]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = '#fff';
     lines = pwTileWrap(ctx, words, pick([700, 780]), 3);
     y = low ? H - 120 - (lines.length - 1) * (size + 8) : 140;
     text(lines, 80, y, size + 8);
-    ctx.globalAlpha = 0.8; ctx.font = '300 26px ' + SANS; ctx.fillText(foot, 80, low ? y + (lines.length - 1) * (size + 8) + 52 : y + (lines.length - 1) * (size + 8) + 56);
+    ctx.globalAlpha = 0.8; ctx.font = '400 40px ' + SANS; ctx.fillText(foot, 80, low ? y + (lines.length - 1) * (size + 8) + 52 : y + (lines.length - 1) * (size + 8) + 56);
   } else if (o.style === 'photoline') {
     photo(0, 0, W, H, 1.05, 0.5, 0.45);
     ctx.fillStyle = 'rgba(18,22,15,0.28)'; ctx.fillRect(0, 0, W, H);
     var top = R() < 0.4; veil(top, 0.5); soft();
-    size = o.quote ? pick([68, 76, 84]) : pick([76, 86]);
+    size = o.quote ? pick([80, 88, 96]) : pick([88, 98]);
     ctx.font = 'italic 500 ' + size + 'px ' + SER; ctx.fillStyle = '#fff';
     var right = R() < 0.35, maxW = pick([760, 840]);
     lines = pwTileWrap(ctx, words, maxW, 6);
@@ -7576,23 +7576,23 @@ function pwDrawTile(c, o) {
     y = top ? 170 : H - 200 - blockH;
     text(lines, right ? W - 90 : 90, y, size + 10, right ? 'right' : 'left');
     if (o.quote) sig(right ? W - 90 - 230 : 90, y + blockH - 10, 58, true, -0.04);
-    else { ctx.globalAlpha = 0.8; ctx.font = '300 26px ' + SANS; ctx.fillText(foot, right ? W - 90 : 90, y + blockH + 20); }
+    else { ctx.globalAlpha = 0.8; ctx.font = '400 40px ' + SANS; ctx.fillText(foot, right ? W - 90 : 90, y + blockH + 20); }
   } else if (o.style === 'split') {
     var bg = pick([K.cream, K.sand]), side = R() < 0.5;
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     if (side) {
       photo(0, 0, 600, H, 1, 0.5, 0.45);
-      size = pick([58, 64]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = K.ink;
+      size = pick([70, 76]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = K.ink;
       lines = pwTileWrap(ctx, words, 400, 7); y = pick([260, 520, 760]);
       text(lines, 650, y, size + 8);
-      ctx.fillStyle = K.moss; ctx.font = '300 24px ' + SANS; ctx.fillText(foot, 650, y + (lines.length - 1) * (size + 8) + 70);
+      ctx.fillStyle = K.moss; ctx.font = '400 34px ' + SANS; text(pwTileWrap(ctx, o.kind === 'recipe' ? 'recipe on our site' : 'full story on our site', 380, 2), 650, y + (lines.length - 1) * (size + 8) + 70, 44);
     } else {
       var ph = pick([780, 840, 900]);
       photo(0, 0, W, ph, 1, 0.5, 0.45);
-      size = pick([64, 70]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = K.ink;
+      size = pick([76, 82]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = K.ink;
       lines = pwTileWrap(ctx, words, 900, 3); y = ph + 120;
       text(lines, 80, y, size + 8);
-      ctx.fillStyle = K.moss; ctx.font = '300 26px ' + SANS; ctx.fillText(foot, 80, y + (lines.length - 1) * (size + 8) + 64);
+      ctx.fillStyle = K.moss; ctx.font = '400 40px ' + SANS; ctx.fillText(foot, 80, y + (lines.length - 1) * (size + 8) + 64);
     }
   } else if (o.style === 'frame') {
     var fbg = pick([K.cream, K.sand, K.sage]), light = pwTileDark(fbg) || fbg === K.sage;
@@ -7602,7 +7602,7 @@ function pwDrawTile(c, o) {
     size = pick([50, 56]); ctx.font = 'italic 500 ' + size + 'px ' + SER; ctx.fillStyle = light ? K.cream : K.ink;
     lines = pwTileWrap(ctx, words, W - m * 2 - 120, 3); y = m + fh + 90;
     text(lines, m, y, size + 6);
-    ctx.globalAlpha = 0.75; ctx.font = '300 22px ' + SANS; ctx.textAlign = 'right'; ctx.fillText('pristinewellness.com.au', W - m, H - 56);
+    ctx.globalAlpha = 0.75; ctx.font = '400 36px ' + SANS; ctx.textAlign = 'right'; ctx.fillText('pristinewellness.com.au', W - m, H - 56);
   } else if (o.style === 'crop') {
     photo(0, 0, W, H, pick([1.6, 1.8, 2.0]), 0.4 + R() * 0.2, 0.4 + R() * 0.2);
     if (o.quote) { ctx.fillStyle = 'rgba(18,22,15,0.22)'; ctx.fillRect(0, 0, W, H); }
@@ -7617,7 +7617,7 @@ function pwDrawTile(c, o) {
       size = 190; ctx.font = 'italic 500 ' + size + 'px ' + SER;
       while (ctx.measureText(big).width > 900 && size > 110) { size -= 10; ctx.font = 'italic 500 ' + size + 'px ' + SER; }
       ctx.fillText(big + '.', 80, H - 230);
-      ctx.globalAlpha = 0.85; ctx.font = '300 28px ' + SANS;
+      ctx.globalAlpha = 0.85; ctx.font = '400 40px ' + SANS;
       lines = pwTileWrap(ctx, words, 860, 2); text(lines, 86, H - 160, 38);
     }
   } else if (o.style === 'collage') {
@@ -7635,35 +7635,41 @@ function pwDrawTile(c, o) {
     // full Pristine green, cream words, a fine gold rule
     var sbg = R() < 0.7 ? K.sage : K.moss;
     ctx.fillStyle = sbg; ctx.fillRect(0, 0, W, H);
-    size = pick([88, 98, 108]); ctx.font = 'italic 500 ' + size + 'px ' + SER; ctx.fillStyle = K.cream;
+    size = pick([104, 114, 124]); ctx.font = 'italic 500 ' + size + 'px ' + SER; ctx.fillStyle = K.cream;
     lines = pwTileWrap(ctx, words, pick([820, 880]), 6);
     var sh = lines.length * (size + 10), mid = R() < 0.5;
     y = mid ? Math.max(220, (H - sh) / 2 - 20) : H - 260 - sh;
     text(lines, 90, y + size, size + 10);
     ctx.fillStyle = '#C9A96E'; ctx.fillRect(92, y + sh + 50, 90, 3);
-    ctx.globalAlpha = 0.85; ctx.fillStyle = K.cream; ctx.font = '300 24px ' + SANS; ctx.fillText(o.title, 92, y + sh + 100);
+    ctx.globalAlpha = 0.85; ctx.fillStyle = K.cream; ctx.font = '400 38px ' + SANS; ctx.fillText(o.title, 92, y + sh + 100);
   } else if (o.style === 'notebook') {
     if (o.paper) pwTileCover(ctx, o.paper, 0, 0, W, H, 1, 0.5, 0.5); else { ctx.fillStyle = K.cream; ctx.fillRect(0, 0, W, H); }
     ctx.fillStyle = 'rgba(245,240,232,0.35)'; ctx.fillRect(0, 0, W, H);
-    size = pick([70, 76, 82]); ctx.font = 'italic 400 ' + size + 'px ' + SER; ctx.fillStyle = K.ink;
+    size = pick([82, 88, 94]); ctx.font = 'italic 500 ' + size + 'px ' + SER; ctx.fillStyle = K.ink;
     var x0 = pick([100, 120, 140]);
     lines = pwTileWrap(ctx, words, W - x0 - pick([110, 160]), 8);
     var bh = lines.length * (size + 14);
     y = Math.max(200, (H - bh) / 2 - 40 + (R() - 0.5) * 120);
     text(lines, x0, y + size, size + 14);
     sig(x0 - 6, y + bh + 50, 74, false, -0.05 + R() * 0.04);
-    ctx.globalAlpha = 0.6; ctx.fillStyle = K.ink; ctx.font = '300 22px ' + SANS; ctx.fillText(o.title, x0, H - 80);
+    ctx.globalAlpha = 0.6; ctx.fillStyle = K.ink; ctx.font = '400 36px ' + SANS; ctx.fillText(o.title, x0, H - 80);
   } else {
     // plain card: a block of colour and the line, set like a magazine page
     var cbg = pick([K.sage, K.forest, K.sand, K.cream]), dark = pwTileDark(cbg) || cbg === K.sage;
     ctx.fillStyle = cbg; ctx.fillRect(0, 0, W, H);
-    size = pick([84, 94, 104]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = dark ? K.cream : K.ink;
+    size = pick([96, 106, 116]); ctx.font = '500 ' + size + 'px ' + SER; ctx.fillStyle = dark ? K.cream : K.ink;
     lines = pwTileWrap(ctx, words, pick([820, 880]), 7);
     var ch = lines.length * (size + 8), atTop = R() < 0.5;
     y = atTop ? 210 : H - 230 - ch;
     text(lines, 90, y + size, size + 8);
     ctx.fillStyle = dark ? K.cream : K.moss; ctx.globalAlpha = 0.8; ctx.fillRect(92, atTop ? y + ch + 60 : y - 40, 54, 2);
-    ctx.font = '300 24px ' + SANS; ctx.fillText(o.title, 90, atTop ? H - 110 : 140);
+    ctx.font = '400 38px ' + SANS; ctx.fillText(o.title, 90, atTop ? H - 110 : 140);
+  }
+  if (o.logo) {
+    // the Pristine mark, big enough to read, always top right
+    var LS = 190, LX = W - LS - 56, LY = 56; ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 18;
+    ctx.fillStyle = K.cream; ctx.beginPath(); ctx.arc(LX + LS / 2, LY + LS / 2 - 3, LS * 0.47 + 7, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.drawImage(o.logo, LX, LY, LS, LS);
   }
   ctx.restore();
 }
@@ -7770,13 +7776,13 @@ async function pwDrawTiles() {
     var q1 = (document.getElementById('pw-tile-q1') || {}).value || PW_TILE.q1;
     var q2 = (document.getElementById('pw-tile-q2') || {}).value || PW_TILE.q2;
     var big = ((document.getElementById('pw-tile-big') || {}).value || '').trim();
-    var res = await Promise.all([pwTileImg(PW_TILE.own || PW_TILE.hero), pwTileImg('images/sig-mr.svg'), pwTileImg('images/site/paper-texture.jpg')]);
+    var res = await Promise.all([pwTileImg(PW_TILE.own || PW_TILE.hero), pwTileImg('images/sig-mr.svg'), pwTileImg('images/site/paper-texture.jpg'), pwTileImg('images/site/logo.svg')]);
     var photos = (await Promise.all((PW_TILE.images || []).map(pwTileImg))).filter(Boolean);
     var styles = pwTileStyles(PW_TILE.slug, PW_TILE.shift, photos.length), texts = [PW_TILE.title, q1, q2];
     if (big) { styles[0] = 'bigword'; texts[0] = big; }
     for (var i = 0; i < 3; i++) {
       var c = document.getElementById('pw-tile-' + i); if (!c) return;
-      pwDrawTile(c, { style: styles[i], kind: PW_TILE.kind, title: PW_TILE.title, text: texts[i], quote: i > 0, big: i === 0 ? big : '', hero: res[0], sig: res[1], paper: res[2], images: photos,
+      pwDrawTile(c, { style: styles[i], kind: PW_TILE.kind, title: PW_TILE.title, text: texts[i], quote: i > 0, big: i === 0 ? big : '', hero: res[0], sig: res[1], paper: res[2], logo: res[3], images: photos,
         seed: pwTileHash(PW_TILE.slug + ':' + i) + (PW_TILE.shift[i] || 0) * 7919 });
       c.dataset.style = styles[i];
       var lb = document.getElementById('pw-tile-name-' + i); if (lb) lb.textContent = PW_TILE_NAMES[styles[i]];
