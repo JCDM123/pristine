@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: read
 
 concurrency: release-scheduled
 
@@ -45,3 +46,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Last site update failed? Publish again
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          last=$(gh api "repos/${{ github.repository }}/actions/runs?event=dynamic&per_page=1" --jq '.workflow_runs[0].conclusion')
+          echo "Last site update: $last"
+          if [ "$last" = "failure" ]; then gh api -X POST "repos/${{ github.repository }}/pages/builds" || true; fi
